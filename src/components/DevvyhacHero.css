@@ -32,21 +32,6 @@
   align-items: flex-start;
 }
 
-/* Badge */
-.ds-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  background: var(--accent-mint);
-  color: var(--text-dark);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.85rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: 4px;
-  margin-bottom: 2rem;
-  letter-spacing: 0.01em;
-}
-
 /* Headline */
 .ds-hero-headline {
   font-family: var(--font-sans);
@@ -250,11 +235,6 @@
 @media (max-width: 640px) {
   .ds-hero-section {
     padding-top: calc(var(--header-height) + 1rem);
-  }
-
-  .ds-hero-badge {
-    margin-bottom: 1.25rem;
-    font-size: 0.78rem;
   }
 
   .ds-hero-headline {

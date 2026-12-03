@@ -56,11 +56,6 @@ export default function DevvyhacHero({ onOpenContact }) {
       <div className="ds-container ds-hero-container">
         {/* Left Column: Headline, Bio, CTA & Stats */}
         <div className="ds-hero-left">
-          {/* Badge */}
-          <div className="ds-hero-badge">
-            <span>{devvyhacPersonalInfo.role}</span>
-          </div>
-
           {/* Main Headline */}
           <h1 className="ds-hero-headline">
             Got an idea?
