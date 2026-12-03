@@ -2,12 +2,6 @@
   background: var(--bg-dark);
 }
 
-/* Testimonials Section */
-.ds-testimonials-section {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-}
-
 .ds-testimonials-header {
   margin-bottom: 3.5rem;
 }
@@ -31,7 +25,6 @@
 /* Main Card */
 .ds-testimonial-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
   padding: 3.5rem;
   position: relative;
@@ -44,12 +37,6 @@
 }
 
 @media (max-width: 768px) {
-  .ds-testimonials-section,
-  .ds-awards-section {
-    padding-top: 3.5rem;
-    padding-bottom: 4.5rem;
-  }
-
   .ds-testimonials-header,
   .ds-awards-header {
     margin-bottom: 2rem;
@@ -202,7 +189,6 @@
   height: 56px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.1);
   flex-shrink: 0;
   background: #252833;
 }
@@ -260,12 +246,6 @@
 }
 
 /* Awards Section */
-.ds-awards-section {
-  padding-top: 5rem;
-  padding-bottom: 7rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-}
-
 .ds-awards-header {
   margin-bottom: 3.5rem;
 }

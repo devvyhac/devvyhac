@@ -1,8 +1,5 @@
 .ds-cv-section {
   background: var(--bg-dark);
-  padding-top: 6rem;
-  padding-bottom: 7rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .ds-cv-header-row {
@@ -83,12 +80,11 @@
 
 .ds-cv-btn-secondary {
   background: var(--bg-card);
-  border: 1px solid var(--border-card);
   color: var(--text-white);
 }
 
 .ds-cv-btn-secondary:hover {
-  border-color: var(--accent-mint);
+  background: var(--bg-card-hover);
   color: var(--accent-mint);
   transform: translateY(-2px);
 }
@@ -108,11 +104,6 @@
 }
 
 @media (max-width: 640px) {
-  .ds-cv-section {
-    padding-top: 3.5rem;
-    padding-bottom: 4.5rem;
-  }
-
   .ds-cv-header-row {
     gap: 1.25rem;
     margin-bottom: 2.5rem;
@@ -233,14 +224,13 @@
 
 .cv-timeline-content {
   background: var(--bg-card);
-  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   padding: 1.75rem;
-  transition: border-color var(--transition-normal);
+  transition: background-color var(--transition-normal);
 }
 
 .cv-timeline-content:hover {
-  border-color: rgba(85, 230, 165, 0.35);
+  background: var(--bg-card-hover);
 }
 
 .cv-item-header {
@@ -308,7 +298,6 @@
 .cv-skills-panel,
 .cv-education-panel {
   background: var(--bg-card);
-  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   padding: 2rem;
 }
@@ -390,7 +379,6 @@
   .cv-skills-panel,
   .cv-education-panel {
     background: #fff !important;
-    border: 1px solid #ddd !important;
     color: #000 !important;
   }
 

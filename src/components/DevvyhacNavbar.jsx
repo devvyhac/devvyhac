@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, X, Menu, Mail } from 'lucide-react';
-import { TwitterIcon, GithubIcon } from './TechIcons';
+import { Search, X, Menu } from 'lucide-react';
 import { AiBrand } from './AiLogo';
 import './DevvyhacNavbar.css';
 
@@ -30,7 +29,7 @@ export default function DevvyhacNavbar({
     { id: 'specialties', label: 'Specialties', isSpecial: true },
     { id: 'works', label: 'Works', isSpecial: false },
     { id: 'cv', label: 'CV / Experience', isSpecial: false },
-    { id: 'notes', label: 'Notes', isSpecial: false },
+    { id: 'notes', label: 'Blog', isSpecial: false },
     { id: 'contacts', label: 'Contacts', isSpecial: false },
   ];
 
@@ -78,42 +77,8 @@ export default function DevvyhacNavbar({
           })}
         </nav>
 
-        {/* Right Section: Desktop Social Icons & Search | Mobile Hamburger */}
         <div className="ds-nav-right">
-          {/* Desktop Socials & Search Group */}
-          <div className="ds-nav-socials-desktop">
-            <a
-              href="https://github.com/devvyhac"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ds-nav-icon-link"
-              aria-label="GitHub Profile"
-              title="GitHub (devvyhac)"
-            >
-              <GithubIcon size={18} />
-            </a>
-
-            <a
-              href="https://x.com/0xlism"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ds-nav-icon-link"
-              aria-label="Twitter / X Profile"
-              title="Twitter / X (@0xlism)"
-            >
-              <TwitterIcon size={18} />
-            </a>
-
-            <a
-              href="mailto:realdevvyhac@gmail.com"
-              className="ds-nav-icon-link ds-gmail-link"
-              aria-label="Send Email"
-              title="Email (realdevvyhac@gmail.com)"
-            >
-              <Mail size={18} />
-            </a>
-
-            {/* Search circle button */}
+          <div className="ds-nav-search-desktop">
             <button
               type="button"
               onClick={onOpenSearch}

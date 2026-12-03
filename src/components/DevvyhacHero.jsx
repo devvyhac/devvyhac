@@ -1,6 +1,54 @@
 import React from 'react';
 import { devvyhacPersonalInfo } from '../data/devvyhacPortfolioData';
+import { motion, useReducedMotion, useSpring } from 'framer-motion';
 import './DevvyhacHero.css';
+
+const portraitIcons = [
+  { id: 'go', label: 'Go', floatClass: 'animate-float' },
+  { id: 'csharp', label: 'C#', floatClass: 'animate-float-delayed' },
+  { id: 'docker', label: 'Docker', floatClass: 'animate-float-reverse' },
+  { id: 'python', label: 'Python', floatClass: 'animate-float-delayed' },
+];
+
+const hoverSpring = { stiffness: 185, damping: 19 };
+
+function PortraitTechIcon({ id, label, floatClass }) {
+  const reduceMotion = useReducedMotion();
+  const x = useSpring(0, hoverSpring);
+  const y = useSpring(0, hoverSpring);
+  const rotate = useSpring(0, hoverSpring);
+  const scale = useSpring(1, hoverSpring);
+
+  const followPointer = (event) => {
+    if (reduceMotion || event.pointerType !== 'mouse') return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+    x.set(horizontal * 18);
+    y.set(vertical * 14 - 4);
+    rotate.set(horizontal * 14);
+    scale.set(1.13);
+  };
+
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+    rotate.set(0);
+    scale.set(1);
+  };
+
+  return (
+    <div
+      className={`ds-portrait-icon ds-portrait-icon--${id}`}
+      onPointerMove={followPointer}
+      onPointerLeave={reset}
+    >
+      <div className={`ds-portrait-icon-float ${floatClass}`}>
+        <motion.img src={`/assets/hero-${id}.svg`} alt={label} style={{ x, y, rotate, scale }} draggable={false} />
+      </div>
+    </div>
+  );
+}
 
 export default function DevvyhacHero({ onOpenContact }) {
   return (
@@ -69,82 +117,13 @@ export default function DevvyhacHero({ onOpenContact }) {
             <div className="ds-hero-image-frame">
               <img
                 src="/assets/abdulqudus-hero.jpg"
-                alt="Abdulqudus Ismail (Devvyhac) - Backend Developer & Systems Engineer"
+                alt={devvyhacPersonalInfo.name}
                 className="ds-hero-portrait-img"
               />
               <div className="ds-hero-vignette" />
             </div>
 
-            {/* Floating 3D Tech Badges */}
-            {/* 1. Go / Golang Badge (Left / Lower chest) */}
-            <div className="ds-floating-badge ds-badge-angular animate-float" title="Go / Golang">
-              <div className="badge-disc">
-                <svg viewBox="0 0 100 100" className="badge-svg">
-                  <path
-                    d="M15,50 C15,36 28,26 44,26 C54,26 62,31 67,38 L54,46 C51,41 47,38 43,38 C35,38 29,43 29,50 C29,57 35,62 43,62 C49,62 53,58 55,54 L42,54 L42,44 L69,44 C70,47 70,51 70,54 C70,64 61,74 44,74 C28,74 15,64 15,50 Z"
-                    fill="#00ADD8"
-                  />
-                  <text
-                    x="75"
-                    y="72"
-                    fill="#00ADD8"
-                    fontFamily="'Space Mono', monospace"
-                    fontWeight="bold"
-                    fontSize="32"
-                  >
-                    o
-                  </text>
-                </svg>
-              </div>
-            </div>
-
-            {/* 2. C# / .NET Badge (Top Right) */}
-            <div className="ds-floating-badge ds-badge-python animate-float-delayed" title="C# / .NET 8">
-              <div className="badge-disc small-disc">
-                <svg viewBox="0 0 100 100" className="badge-svg">
-                  <polygon
-                    points="50,10 86,30 86,70 50,90 14,70 14,30"
-                    fill="none"
-                    stroke="#9B4F96"
-                    strokeWidth="7"
-                  />
-                  <text
-                    x="48"
-                    y="63"
-                    textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontFamily="'Space Mono', monospace"
-                    fontWeight="bold"
-                    fontSize="34"
-                  >
-                    C#
-                  </text>
-                </svg>
-              </div>
-            </div>
-
-            {/* 3. Docker Badge (Bottom Right) */}
-            <div className="ds-floating-badge ds-badge-js animate-float-reverse" title="Docker Container Infrastructure">
-              <div className="badge-disc large-disc">
-                <svg viewBox="0 0 100 100" className="badge-svg">
-                  {/* Docker Container Grid */}
-                  <rect x="22" y="38" width="10" height="10" rx="1.5" fill="#2496ED" />
-                  <rect x="36" y="38" width="10" height="10" rx="1.5" fill="#2496ED" />
-                  <rect x="50" y="38" width="10" height="10" rx="1.5" fill="#2496ED" />
-                  <rect x="36" y="25" width="10" height="10" rx="1.5" fill="#2496ED" />
-                  <rect x="50" y="25" width="10" height="10" rx="1.5" fill="#2496ED" />
-                  <rect x="50" y="12" width="10" height="10" rx="1.5" fill="#2496ED" />
-                  {/* Docker Whale Body */}
-                  <path
-                    d="M10,54 C16,54 20,58 26,58 C32,58 36,52 46,52 C56,52 64,56 74,56 C80,56 86,52 92,48 C88,64 74,74 52,74 C30,74 16,66 10,54 Z"
-                    fill="#2496ED"
-                  />
-                </svg>
-              </div>
-            </div>
-
-            {/* Neon Accent Dot */}
-            <div className="ds-neon-dot" />
+            {portraitIcons.map((icon) => <PortraitTechIcon key={icon.id} {...icon} />)}
           </div>
         </div>
       </div>

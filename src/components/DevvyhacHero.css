@@ -1,10 +1,9 @@
 .ds-hero-section {
   position: relative;
-  min-height: calc(100vh - var(--header-height));
   display: flex;
   align-items: center;
-  padding-top: calc(var(--header-height) + 2rem);
-  padding-bottom: 5rem;
+  padding-top: calc(var(--header-height) + 3rem);
+  padding-bottom: var(--section-space);
   overflow: hidden;
   background: var(--bg-dark);
 }
@@ -51,7 +50,7 @@
 /* Headline */
 .ds-hero-headline {
   font-family: var(--font-sans);
-  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
   font-weight: 800;
   line-height: 1.15;
   color: var(--text-white);
@@ -146,7 +145,7 @@
 .ds-hero-visual-wrapper {
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 420px;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
@@ -202,47 +201,55 @@
   pointer-events: none;
 }
 
-/* Floating 3D Tech Discs */
-.ds-floating-badge {
+/* The hit area stays still while the logo floats and responds to the pointer. */
+.ds-portrait-icon {
   position: absolute;
   z-index: 4;
+  width: clamp(44px, 17%, 74px);
+  aspect-ratio: 1;
 }
 
-.badge-disc {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: #1c1e24;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+.ds-portrait-icon-float,
+.ds-portrait-icon img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
 }
 
-.badge-disc:hover {
-  transform: scale(1.08);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), inset 0 2px 6px rgba(255, 255, 255, 0.2);
+.ds-portrait-icon img {
+  filter: drop-shadow(0 4px 6px rgba(10, 13, 24, 0.6));
 }
 
-.badge-disc.small-disc {
-  width: 68px;
-  height: 68px;
-  padding: 15px;
+.ds-portrait-icon--go {
+  left: -3%;
+  bottom: 25%;
 }
 
-.badge-disc.large-disc {
-  width: 110px;
-  height: 110px;
-  padding: 22px;
+.ds-portrait-icon--csharp {
+  right: 3%;
+  top: 29%;
+}
+
+.ds-portrait-icon--docker {
+  right: -3%;
+  bottom: 9%;
+  width: clamp(56px, 21%, 88px);
+}
+
+.ds-portrait-icon--python {
+  left: 4%;
+  top: 14%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-portrait-icon-float {
+    animation: none;
+  }
 }
 
 @media (max-width: 640px) {
   .ds-hero-section {
     padding-top: calc(var(--header-height) + 1rem);
-    padding-bottom: 3.5rem;
   }
 
   .ds-hero-badge {
@@ -280,86 +287,17 @@
   }
 
   .ds-hero-visual-wrapper {
-    max-width: 320px;
+    max-width: 280px;
   }
 
-  .badge-disc {
-    width: 48px;
-    height: 48px;
-    padding: 9px;
-  }
-  .badge-disc.small-disc {
-    width: 44px;
-    height: 44px;
-    padding: 8px;
-  }
-  .badge-disc.large-disc {
-    width: 58px;
-    height: 58px;
-    padding: 11px;
-  }
-
-  .ds-badge-angular {
-    left: -4px;
-    bottom: 22%;
-  }
-
-  .ds-badge-python {
-    right: 2px;
-    top: 26%;
-  }
-
-  .ds-badge-js {
-    right: -4px;
-    bottom: 6%;
-  }
 }
 
 @media (max-width: 360px) {
   .ds-hero-visual-wrapper {
-    max-width: 270px;
+    max-width: 240px;
   }
 
   .ds-hero-stats-row {
     gap: 1.25rem;
   }
-}
-
-.badge-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Positioning of floating discs (Desktop default) */
-/* 1. Go Badge: Left/Middle */
-.ds-badge-angular {
-  left: -20px;
-  bottom: 25%;
-}
-
-/* 2. C# Badge: Right/Top */
-.ds-badge-python {
-  right: 5%;
-  top: 30%;
-}
-
-/* 3. Docker Badge: Right/Bottom */
-.ds-badge-js {
-  right: -25px;
-  bottom: 8%;
-}
-
-/* Neon Green Glowing Accent Dot */
-.ds-neon-dot {
-  position: absolute;
-  right: 2%;
-  top: 60%;
-  width: 8px;
-  height: 8px;
-  background: var(--accent-mint);
-  border-radius: 50%;
-  box-shadow: 0 0 12px var(--accent-mint), 0 0 24px var(--accent-mint);
-  z-index: 3;
-  animation: pulseGlow 3s ease-in-out infinite;
 }

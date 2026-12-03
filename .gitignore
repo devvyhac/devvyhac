@@ -7,6 +7,9 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# personally added documents and reference media
+/docs
+
 # Dependency directories
 node_modules/
 dist/

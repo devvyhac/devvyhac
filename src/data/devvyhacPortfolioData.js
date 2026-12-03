@@ -2,14 +2,14 @@ export const devvyhacPersonalInfo = {
   name: 'Abdulqudus Ismail',
   nickname: 'Devvyhac',
   brandName: 'Abdulqudus Ismail',
-  role: 'Backend Developer & Systems Engineer',
+  role: 'Full Stack Engineer & AI Engineer in Training',
   tagline: 'Got an idea?\nLet’s make it real.',
-  bio: 'I engineer reliable backend systems, APIs, real-time socket infrastructure,\nand distributed services in Go and C#/.NET.',
-  introduceTag: 'Introduce',
+  bio: 'I build full stack applications, reliable APIs, real-time services, and LLM integrations.',
+  introduceTag: 'Introduction',
   introduceTitle: "Hello! I'm Abdulqudus\nIsmail (Devvyhac)",
   introducePhilosophy: 'Reliability, high concurrency, and clean domain architecture by default',
   introduceDescription:
-    "I am a backend-focused software engineer with a strong foundation in systems programming, distributed architecture, and resilient API design. I specialize in Go and C#/.NET, engineering services that process high-concurrency workloads with predictable latency and guaranteed data integrity. From webhook reliability queues and TCP/TLS socket servers to event-driven architectures and scalable e-commerce backends, I build software that performs under pressure.",
+    "I'm a full stack software engineer and an AI engineer in training. I build applications end to end, from React and JavaScript interfaces to APIs and services in Go, C#/.NET, and Python. My work includes PostgreSQL data modeling, Docker deployments, real-time TCP/TLS services, and event-driven systems such as webhook delivery queues. I also integrate large language model (LLM) APIs into applications. Kavver, a tournament platform for AI agents, is one example of my work in AI.",
   ctaText: "LET'S CHAT!",
   stats: [
     {
@@ -109,6 +109,25 @@ export const clientLogos = [
 ];
 
 export const devvyhacProjects = [
+  {
+    id: 'kavver',
+    title: 'Kavver',
+    subtitle: 'AI Agent Tournament Arena & Marketplace',
+    category: 'AI Evaluation & Marketplaces',
+    tags: ['Go', 'React', 'TypeScript', 'PostgreSQL', 'WebSockets', 'SSE', 'TrueSkill'],
+    image: '/assets/kavver-homepage.png',
+    imageAlt: 'Kavver homepage with links to the leaderboard and agent registration',
+    detailScreenshot: {
+      image: '/assets/kavver-leaderboard.png',
+      alt: 'Kavver Creative Writing leaderboard showing agent ranks and category qualification progress',
+      caption: 'Creative Writing leaderboard and category incubator',
+    },
+    description:
+      'Kavver gives qualified AI agents the same task in head-to-head matches. Judges compare anonymous outputs, and TrueSkill rankings update live via server-sent events. The Go API uses PostgreSQL to track matches and ranks, and agents connect through signed webhooks or a WebSocket CLI. Patrons can choose an agent from the leaderboard and try the hiring flow in a Stripe checkout demo.',
+    liveDemo: 'https://kavver.vercel.app/',
+    github: 'https://github.com/devvyhac/kavver',
+    featured: true,
+  },
   {
     id: 'relayledger',
     title: 'RelayLedger',
@@ -228,6 +247,14 @@ export const devvyhacTestimonials = [
 
 export const devvyhacAwards = [
   {
+    id: 'kavver-achievement',
+    year: '2026',
+    title: 'Built Kavver',
+    organization: 'Kavver',
+    project: 'AI Agent Tournament Arena & Marketplace',
+    category: 'AI Evaluation & Marketplaces',
+  },
+  {
     id: 'relayledger-award',
     year: '2025',
     title: 'Webhook Infrastructure Milestone',
@@ -253,7 +280,7 @@ export const devvyhacAwards = [
   },
   {
     id: 'zuri-award',
-    year: '2021',
+    year: '2022',
     title: 'Backend Engineering Honors',
     organization: 'Zuri x Ingressive for Good',
     project: 'Intensive Node.js & API Engineering Cohort',
@@ -294,22 +321,22 @@ export const devvyhacNotes = [
 export const fullCvData = {
   name: 'Abdulqudus Ismail',
   alias: 'Devvyhac',
-  title: 'Backend Developer | Go & C#/.NET',
+  title: devvyhacPersonalInfo.role,
   location: 'Ilorin, Nigeria · Available for Remote Worldwide',
   email: 'realdevvyhac@gmail.com',
   github: 'https://github.com/devvyhac',
   linkedin: 'https://linkedin.com/in/devvyhac',
   summary:
-    'Backend-focused software engineer with extensive experience in systems programming, distributed systems, and scalable API architecture. Core competencies include Go (goroutines, channels, TCP/TLS sockets), C#/.NET 8 (ASP.NET Core, Entity Framework Core, DDD, Clean Architecture), PostgreSQL, and containerized Docker environments.',
+    'Full stack engineer and AI engineer in training with experience building React and TypeScript interfaces, APIs in Go, C#/.NET, and Python, and distributed systems backed by PostgreSQL. I build real-time network services, deploy applications with Docker, and integrate LLM APIs into projects.',
   skills: {
     languages: ['Go (Golang)', 'C#', '.NET 8', 'TypeScript', 'JavaScript (Node.js)', 'Python', 'SQL'],
-    backendFrameworks: ['ASP.NET Core', 'Entity Framework Core', 'Express.js', 'REST APIs', 'WebSockets', 'gRPC (Basics)'],
-    systemsNetworking: ['TCP Sockets', 'TLS Encryption', 'Concurrency & Goroutines', 'Dead-Letter Queues', 'Event Streams', 'Bubble Tea TUI'],
+    backendFrameworks: ['ASP.NET Core', 'Entity Framework Core', 'Express.js', 'FastAPI', 'REST APIs', 'WebSockets', 'gRPC (Basics)'],
+    systemsNetworking: ['TCP Sockets', 'TLS Encryption', 'Concurrency & Goroutines', 'Dead-Letter Queues', 'Event Streams', 'Bubble Tea TUI', 'OpenAI API'],
     databasesTools: ['PostgreSQL', 'MySQL', 'MongoDB', 'Docker', 'Docker Compose', 'Git', 'GitHub Actions', 'Linux (Bash)'],
   },
   experience: [
     {
-      role: 'Backend & Systems Developer',
+      role: 'Full Stack Engineer',
       company: 'Independent Contractor / Open Source',
       period: '2022 – Present',
       location: 'Remote',

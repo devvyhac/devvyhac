@@ -26,6 +26,27 @@ export default function DevvyhacServicesIntro({ onSelectService, onSelectProject
       <div className="ds-container">
         {/* Main 2-column Grid: Left 3 Cards, Right Intro Text */}
         <div className="ds-intro-grid">
+          {/* Right Column: Introduce Bio */}
+          <div className="ds-introduce-col">
+            <span className="ds-introduce-tag">
+              {devvyhacPersonalInfo.introduceTag}
+            </span>
+
+            <h2 className="ds-introduce-title">
+              Hello! I'm Abdulqudus
+              <br />
+              Ismail <span className="title-handle">(Devvyhac)</span>
+            </h2>
+
+            <p className="ds-introduce-philosophy">
+              {devvyhacPersonalInfo.introducePhilosophy}
+            </p>
+
+            <p className="ds-introduce-desc">
+              {devvyhacPersonalInfo.introduceDescription}
+            </p>
+          </div>
+
           {/* Left Column: Stacked Service Cards */}
           <div className="ds-services-col">
             {devvyhacServices.map((service) => (
@@ -51,31 +72,18 @@ export default function DevvyhacServicesIntro({ onSelectService, onSelectProject
               </div>
             ))}
           </div>
-
-          {/* Right Column: Introduce Bio */}
-          <div className="ds-introduce-col">
-            <span className="ds-introduce-tag">
-              {devvyhacPersonalInfo.introduceTag}
-            </span>
-
-            <h2 className="ds-introduce-title">
-              Hello! I'm Abdulqudus
-              <br />
-              Ismail <span className="title-handle">(Devvyhac)</span>
-            </h2>
-
-            <p className="ds-introduce-philosophy">
-              {devvyhacPersonalInfo.introducePhilosophy}
-            </p>
-
-            <p className="ds-introduce-desc">
-              {devvyhacPersonalInfo.introduceDescription}
-            </p>
-          </div>
         </div>
 
+      </div>
+    </section>
+  );
+}
+
+export function TechnologyGrid() {
+  return (
+    <section className="ds-section" aria-label="Technologies and organizations">
         {/* Core Technologies & Ecosystem Logos Bar */}
-        <div className="ds-logos-banner">
+        <div className="ds-container">
           <div className="ds-logos-grid">
             {clientLogos.map((logo) => (
               <div key={logo.id} className={`ds-client-logo-item logo-${logo.type}`}>
@@ -149,7 +157,6 @@ export default function DevvyhacServicesIntro({ onSelectService, onSelectProject
             ))}
           </div>
         </div>
-      </div>
     </section>
   );
 }

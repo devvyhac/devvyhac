@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { devvyhacNotes, devvyhacPersonalInfo } from '../data/devvyhacPortfolioData';
 import { ArrowUpRight, Send, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import { GithubIcon, TwitterIcon } from './TechIcons';
 import './DevvyhacNotesContacts.css';
 
 export default function DevvyhacNotesContacts({ onOpenContact }) {
@@ -29,7 +30,7 @@ export default function DevvyhacNotesContacts({ onOpenContact }) {
         <div className="ds-container">
           {/* Header */}
           <div className="ds-notes-header">
-            <h2 className="ds-notes-title">Notes &amp; Insights</h2>
+            <h2 className="ds-notes-title">Blogs and Articles</h2>
             <p className="ds-notes-subtitle">
               Thoughts on backend architecture, systems engineering &amp; socket networks
             </p>
@@ -39,13 +40,10 @@ export default function DevvyhacNotesContacts({ onOpenContact }) {
           <div className="ds-notes-grid">
             {devvyhacNotes.map((note) => (
               <article key={note.id} className="ds-note-card">
-                <div className="note-top-meta">
-                  <span className="note-category">{note.category}</span>
-                  <div className="note-time-info">
-                    <span>{note.date}</span>
-                    <span className="meta-dot">·</span>
-                    <span>{note.readTime}</span>
-                  </div>
+                <div className="note-time-info">
+                  <span>{note.date}</span>
+                  <span className="meta-dot">·</span>
+                  <span>{note.readTime}</span>
                 </div>
 
                 <h3 className="note-card-title">{note.title}</h3>
@@ -89,6 +87,14 @@ export default function DevvyhacNotesContacts({ onOpenContact }) {
                   <MapPin size={18} className="contact-icon" />
                   <span className="contact-value">Ilorin, Nigeria · Remote Worldwide</span>
                 </div>
+              </div>
+              <div className="contact-social-links">
+                <a href={devvyhacPersonalInfo.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <GithubIcon size={18} />
+                </a>
+                <a href={devvyhacPersonalInfo.socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                  <TwitterIcon size={18} />
+                </a>
               </div>
             </div>
 

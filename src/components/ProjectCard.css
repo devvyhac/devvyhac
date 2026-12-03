@@ -1,0 +1,93 @@
+.ds-works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  transition: background-color var(--transition-fast);
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  background: var(--bg-card-hover);
+}
+
+.project-card-cover {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--bg-darker);
+}
+
+.project-card-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-card-content {
+  flex: 1;
+  padding: 0.85rem 1rem 0.9rem;
+}
+
+.project-card-category {
+  color: var(--accent-mint);
+  font-size: 0.73rem;
+}
+
+.project-card h3 {
+  margin: 0.25rem 0;
+  font: 700 1.24rem / 1.25 var(--font-sans);
+}
+
+.project-card-summary {
+  color: var(--text-light);
+  font: 0.95rem / 1.4 var(--font-sans);
+}
+
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  list-style: none;
+}
+
+.project-card-tags li {
+  padding: 0.12rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-pill);
+  color: var(--text-light);
+  font-size: 0.72rem;
+}
+
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+}
+
+.project-card-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--text-light);
+}
+
+.project-card-actions a:first-child,
+.project-card-actions a:hover {
+  color: var(--accent-mint);
+}

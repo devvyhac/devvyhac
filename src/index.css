@@ -21,8 +21,6 @@
   --text-dark: #17181c;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-card: rgba(255, 255, 255, 0.06);
-  --border-hover: rgba(85, 230, 165, 0.4);
 
   /* Typography */
   --font-mono: 'Space Mono', 'JetBrains Mono', monospace;
@@ -31,8 +29,10 @@
   --font-italic: 'Playfair Display', Georgia, serif;
 
   /* Dimensions */
-  --header-height: 80px;
-  --container-max-width: 1240px;
+  --header-height: 68px;
+  --container-max-width: 1120px;
+  --section-space: 4rem;
+  --section-divider: rgba(255, 255, 255, 0.05);
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;
@@ -53,6 +53,7 @@
 }
 
 html {
+  font-size: 93.75%;
   font-family: var(--font-mono);
   background-color: var(--bg-dark);
   color: var(--text-white);
@@ -60,6 +61,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -119,12 +121,13 @@ body {
 
 .ds-section {
   position: relative;
-  padding: 6.5rem 0;
+  padding-block: var(--section-space);
+  border-block-start: 1px solid var(--section-divider);
 }
 
 @media (max-width: 768px) {
-  .ds-section {
-    padding: 4rem 0;
+  :root {
+    --section-space: 3rem;
   }
 }
 
@@ -147,6 +150,14 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+}
+
+:is(button, .ds-cv-btn, .ds-hero-chat-link, .ds-search-result-item,
+    .contact-social-links a, .project-page-links a, .project-card a):focus-visible {
+  outline: none;
+  filter: brightness(1.45);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 /* Mint Green Underlined Link */
@@ -198,7 +209,6 @@ button {
   display: inline-block;
   padding: 0.35rem 0.85rem;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: 0.8rem;

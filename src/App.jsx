@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import DevvyhacNavbar from './components/DevvyhacNavbar';
 import DevvyhacHero from './components/DevvyhacHero';
-import DevvyhacServicesIntro from './components/DevvyhacServicesIntro';
+import DevvyhacServicesIntro, { TechnologyGrid } from './components/DevvyhacServicesIntro';
 import DevvyhacWorks from './components/DevvyhacWorks';
 import DevvyhacCvSection from './components/DevvyhacCvSection';
-import DevvyhacTestimonials from './components/DevvyhacTestimonials';
+import { Achievements } from './components/DevvyhacTestimonials';
+// import DevvyhacTestimonials from './components/DevvyhacTestimonials';
 import DevvyhacNotesContacts from './components/DevvyhacNotesContacts';
 import DevvyhacFooter from './components/DevvyhacFooter';
 import DevvyhacModals from './components/DevvyhacModals';
@@ -14,7 +15,6 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
   const [allProjectsOpen, setAllProjectsOpen] = useState(false);
 
   const isNavigatingRef = useRef(false);
@@ -52,14 +52,8 @@ export default function App() {
   useEffect(() => {
     const rawHash = window.location.hash.replace('#', '');
     const initialHash = rawHash === 'services' ? 'specialties' : rawHash;
-    if (initialHash) {
-      setTimeout(() => {
-        const el = document.getElementById(initialHash);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-          setActiveSection(initialHash === 'hero' ? 'specialties' : initialHash);
-        }
-      }, 150);
+    if (initialHash && document.getElementById(initialHash)) {
+      handleNavigate(initialHash, false);
     }
 
     const handleHashChange = () => {
@@ -95,7 +89,6 @@ export default function App() {
       'specialties',
       'works',
       'cv',
-      'testimonials',
       'awards',
       'notes',
       'contacts',
@@ -175,25 +168,21 @@ export default function App() {
           onSelectProjects={() => handleNavigate('works')}
         />
 
-        {/* 3. Latest Works Staggered Showcase */}
-        <DevvyhacWorks
-          onOpenAllProjects={() => setAllProjectsOpen(true)}
-          onOpenContact={() => setContactOpen(true)}
-          onSelectProject={(proj) => setSelectedProject(proj)}
-        />
+        <DevvyhacWorks onOpenAllProjects={() => setAllProjectsOpen(true)} />
 
         {/* 4. Interactive CV & Experience Ledger */}
         <DevvyhacCvSection onOpenCvModal={() => setContactOpen(true)} />
 
-        {/* 5. Testimonials with 3-client switcher & Milestones Ledger */}
-        <DevvyhacTestimonials />
+        <TechnologyGrid />
+        {/* <DevvyhacTestimonials /> */}
+        <Achievements />
 
         {/* 6. Notes & Contacts Section */}
         <DevvyhacNotesContacts onOpenContact={() => setContactOpen(true)} />
       </main>
 
       {/* Footer */}
-      <DevvyhacFooter onNavigate={handleNavigate} />
+      <DevvyhacFooter />
 
       {/* Modals & Overlays */}
       <DevvyhacModals
@@ -204,12 +193,9 @@ export default function App() {
         onCloseDrawer={() => setDrawerOpen(false)}
         contactOpen={contactOpen}
         onCloseContact={() => setContactOpen(false)}
-        selectedProject={selectedProject}
-        onCloseProject={() => setSelectedProject(null)}
         allProjectsOpen={allProjectsOpen}
         onCloseAllProjects={() => setAllProjectsOpen(false)}
         onNavigate={handleNavigate}
-        onSelectProject={(proj) => setSelectedProject(proj)}
       />
     </div>
   );

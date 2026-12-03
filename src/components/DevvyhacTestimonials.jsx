@@ -8,8 +8,6 @@ export default function DevvyhacTestimonials() {
   const currentTestimonial = devvyhacTestimonials[activeIdx];
 
   return (
-    <div className="ds-testimonials-awards-wrapper">
-      {/* 1. TESTIMONIALS SECTION */}
       <section className="ds-section ds-testimonials-section" id="testimonials">
         <div className="ds-container">
           {/* Header */}
@@ -94,14 +92,18 @@ export default function DevvyhacTestimonials() {
         </div>
       </section>
 
-      {/* 2. AWARDS SECTION (matching bottom of Image 3) */}
+  );
+}
+
+export function Achievements() {
+  return (
       <section className="ds-section ds-awards-section" id="awards">
         <div className="ds-container">
           {/* Header */}
           <div className="ds-awards-header">
-            <h2 className="ds-awards-title">Awards</h2>
+            <h2 className="ds-awards-title">Feats &amp; Achievements</h2>
             <p className="ds-awards-subtitle">
-              Awards make my projects become valuable
+              Selected projects and career milestones
             </p>
           </div>
 
@@ -131,6 +133,5 @@ export default function DevvyhacTestimonials() {
           </div>
         </div>
       </section>
-    </div>
   );
 }

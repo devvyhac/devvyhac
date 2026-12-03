@@ -1,0 +1,120 @@
+.project-page-nav {
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-darker);
+}
+
+.project-page-nav .ds-container {
+  min-height: var(--header-height);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.project-page-nav a,
+.project-page-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.project-page-nav a:last-child,
+.project-page-footer a {
+  color: var(--accent-mint);
+  font-size: 0.85rem;
+}
+
+.project-page {
+  padding-block: clamp(1.5rem, 5vw, 3.25rem);
+}
+
+.project-page-intro,
+.project-page-overview {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.project-page-category {
+  color: var(--accent-mint);
+  font-size: 0.85rem;
+}
+
+.project-page h1 {
+  margin: 0.25rem 0;
+  font: 750 clamp(2.1rem, 5vw, 3.6rem) / 1.1 var(--font-sans);
+  letter-spacing: -0.045em;
+}
+
+.project-page-subtitle {
+  color: var(--text-light);
+  font: 1.15rem / 1.4 var(--font-sans);
+}
+
+.project-page-links,
+.project-page-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.project-page-links {
+  margin-top: 1rem;
+}
+
+.project-page-links a {
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-sm);
+  color: var(--accent-mint);
+  font-size: 0.8rem;
+}
+
+.project-page-links a:hover {
+  background: var(--accent-mint-dim);
+}
+
+.project-page-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.2rem 2rem;
+  margin: 1.5rem 0;
+}
+
+.project-page-overview h2 {
+  margin-bottom: 0.45rem;
+  font: 700 1.2rem / 1.3 var(--font-sans);
+}
+
+.project-page-overview p {
+  color: var(--text-light);
+  font: 1.05rem / 1.65 var(--font-sans);
+  max-width: 70ch;
+}
+
+.project-page-image + .project-page-image,
+.project-page-footer {
+  margin-top: 1.25rem;
+}
+
+.project-page-image img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  max-height: 44rem;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+}
+
+.project-page-image figcaption {
+  margin-top: 0.4rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+  .project-page-overview {
+    grid-template-columns: 1fr;
+  }
+}
