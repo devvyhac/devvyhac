@@ -131,7 +131,7 @@ export const devvyhacProjects = [
   {
     id: 'paysplit',
     title: 'PaySplit',
-    subtitle: 'Automated Salary-Splitting Backend & Double-Entry Ledger',
+    subtitle: 'Automated Salary-Splitting Program & Double-Entry Ledger',
     category: 'Fintech & Ledger Systems',
     tags: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Paystack', 'Double-Entry Ledger', 'Didit', 'Brevo', 'ReactJS'],
     image: '/assets/paysplit-dashboard.png',
