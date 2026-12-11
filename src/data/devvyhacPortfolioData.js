@@ -129,6 +129,25 @@ export const devvyhacProjects = [
     featured: true,
   },
   {
+    id: 'paysplit',
+    title: 'PaySplit',
+    subtitle: 'Automated Salary-Splitting Backend & Double-Entry Ledger',
+    category: 'Fintech & Ledger Systems',
+    tags: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Paystack', 'Double-Entry Ledger', 'Didit', 'Brevo', 'ReactJS'],
+    image: '/assets/paysplit-dashboard.png',
+    imageAlt: 'PaySplit dashboard showing salary account balance, split allocations, wallet totals, and cash flow',
+    detailScreenshot: {
+      image: '/assets/paysplit-wallet.png',
+      alt: 'PaySplit Housing destination wallet with goal progress target, linked split rule, and transaction history',
+      caption: 'Destination savings wallet with goal progress tracking, linked split rules, and ledger transaction history',
+    },
+    description:
+      'PaySplit is a salary-splitting Program for Nigerian users built with FastAPI, SQLAlchemy 2, and PostgreSQL, paired with a ReactJS+ Vite UI. When salary lands in a user’s dedicated virtual bank account (NUBAN) via Paystack webhooks, PaySplit divides it according to priority-ordered fixed or percentage rules between internal savings wallets and external bank beneficiaries. Every movement is recorded in integer kobo inside a double-entry ledger with idempotent pay-ins and pay-outs, outbox-driven transfer dispatch and reconciliation, Didit BVN/NIN KYC verification, Brevo transactional emails, and PDF/CSV receipts and statements.',
+    liveDemo: 'https://paysplit-ui.vercel.app',
+    github: 'https://github.com/devvyhac/paysplit',
+    featured: true,
+  },
+  {
     id: 'relayledger',
     title: 'RelayLedger',
     subtitle: 'Webhook Reliability Infrastructure & Queue System',
@@ -143,19 +162,6 @@ export const devvyhacProjects = [
     highlightTitle: true,
   },
   {
-    id: 'go-tcp-chat',
-    title: 'Go TCP/TLS Chat',
-    subtitle: 'High-Concurrency Terminal Socket Forum & TUI Client',
-    category: 'Systems & Network Engineering',
-    tags: ['Go', 'TCP/TLS', 'Bubble Tea', 'Goroutines', 'TUI'],
-    image: '/assets/project-gotcp.jpg',
-    description:
-      'High-concurrency Golang TCP/TLS terminal chat forum server using goroutines, channels, zero-allocation buffer parsing, and self-signed TLS certificates. Paired with /go-forum-client, a secured terminal chat application exposing an interactive TUI interface powered by Charm’s Bubble-Tea over encrypted TCP/TLS socket connections.',
-    liveDemo: null,
-    github: 'https://github.com/devvyhac/go-forum-client',
-    featured: true,
-  },
-  {
     id: 'tradefy-empire',
     title: 'Tradefy / Empire',
     subtitle: 'Full-Stack Scalable E-Commerce & Transaction Platform',
@@ -166,6 +172,19 @@ export const devvyhacProjects = [
       'Production-ready full-stack e-commerce system featuring an interactive React storefront (/empire) and a modular REST API backend (/empire-server) with persistent cart sessions, inventory transaction locks, and relational order management.',
     liveDemo: 'https://tradefy.netlify.app',
     github: 'https://github.com/devvyhac/empire',
+    featured: true,
+  },
+  {
+    id: 'go-tcp-chat',
+    title: 'Go TCP/TLS Chat',
+    subtitle: 'High-Concurrency Terminal Socket Forum & TUI Client',
+    category: 'Systems & Network Engineering',
+    tags: ['Go', 'TCP/TLS', 'Bubble Tea', 'Goroutines', 'TUI'],
+    image: '/assets/project-gotcp.jpg',
+    description:
+      'High-concurrency Golang TCP/TLS terminal chat forum server using goroutines, channels, zero-allocation buffer parsing, and self-signed TLS certificates. Paired with /go-forum-client, a secured terminal chat application exposing an interactive TUI interface powered by Charm’s Bubble-Tea over encrypted TCP/TLS socket connections.',
+    liveDemo: null,
+    github: 'https://github.com/devvyhac/go-forum-client',
     featured: true,
   },
   {
